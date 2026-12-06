@@ -1,0 +1,31 @@
+[project]
+name = "chatbot-security-tester"
+version = "0.1.0"
+description = "Automated security testing for conversational AI, through the channels users actually reach bots on."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.110", "uvicorn>=0.29"]
+telegram = ["aiogram>=3.4", "telethon>=1.34"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "fastapi>=0.110"]
+
+[project.scripts]
+cst = "cst.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
